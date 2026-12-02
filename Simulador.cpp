@@ -12,14 +12,14 @@
 
 Simulador::Simulador() : fabrica(nullptr), terminado(false), aExecutarFicheiro(false) { // Construtor
    comandos = criaTodosComandos();   // Um objeto de cada um dos 17 comandos.
-}
+} // Comandos são criados no Simulador.
 
 Simulador::~Simulador() { // Destrói não só a fábrica mas também os comandos. Dessa forma não há desperdício de memória.
    delete fabrica;
    for (Comando* c : comandos) {
       delete c;
-   }
-}
+   } // Simulador é dono da fábrica, faz o seu delete. E dos comandos também.
+} // Fazer delete nullptr é seguro, não é preciso verificar se a fábrica existe.
 
 // - - - Ciclo principal do Simulador - - -
 void Simulador::corre() {
@@ -125,3 +125,9 @@ void Simulador::mostraEcra() const { // self-explanatory
    fabrica->preparaEcra(ecra);
    ecra.mostra();
 }
+
+//"Porque é que o Simulador não tem um switch com os nomes dos comandos?" Porque o polimorfismo faz esse trabalho: o cmd->executa() chama a versão certa. Para acrescentar um comando não se mexe no Simulador.
+//"Porque é que os comandos recebem Simulador& no executa?" Porque precisam de aceder à fábrica, criá-la, mostrar o ecrã, terminar o programa ou ler ficheiros. É uma referência, e não uma cópia, para alterarem o Simulador verdadeiro.
+//"O que acontece com fim dentro de um ficheiro?" terminado passa a true. O ciclo do ficheiro pára e, ao voltar ao corre(), o ciclo principal também pára.
+//"E se o ficheiro tiver executa outro.txt?" O CmdExecuta vê estaAExecutarFicheiro() a true e recusa. O resto do ficheiro continua.
+//"Onde é que a memória é libertada?" No destrutor do Simulador, que corre automaticamente no fim do main porque o sim está na stack.

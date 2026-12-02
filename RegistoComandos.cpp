@@ -42,3 +42,21 @@ std::vector<Comando*> criaTodosComandos() {
    local.push_back(new CmdCompra());
    return local;
 }
+
+// push_back() é uma função do std::vector que acrescenta um elemento
+// no fim do vetor, que cresce uma posição.
+// A partir daqui, o Simulador é dono dos 17 objetos e apaga-os no destrutor.
+
+// new CmdFim devolve CmdFim* que é convertido em Comando* porque CmdFim deriva de Comando.
+
+// Upcasting: um ponteiro para a derivada pode ser guardado num ponteiro para a base.
+// (Comando* c = new CmdFim();).
+// É isto que permite ter 17 tipos diferentes num único vector.
+
+// Slicing: guardar um objeto derivado por valor numa variável da base copia só a parte da base.
+// A parte da derivada perde-se e as funções virtuais chamam a versão da base.
+// Por isso, polimorfismo implica ponteiros ou referências.
+
+// Quem faz new e quem faz delete: o new é feito aqui e o delete é feito no destrutor do Simulador.
+// A posse passa do registo para o Simulador no momento do return.
+// Isto tem de estar claro na tua cabeça, porque a pergunta "quem liberta esta memória?" aparece sempre.

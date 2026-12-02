@@ -6,6 +6,7 @@
 #include <iostream>
 
 CmdFabrica::CmdFabrica() : Comando("fabrica", "fabrica <nl> <nc>") {}
+// Chama o construtor da base na lista de inicialização. Obrigatório porque Comando não tem construtor sem parâmetros.
 
 std::string CmdFabrica::getAjuda() const {
    return "Sintaxe: fabrica <nl> <nc>\n"

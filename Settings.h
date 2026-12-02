@@ -96,5 +96,9 @@ public:
     inline static const int valor_agua = 4;
     inline static const int valor_kit_habitat = 120;
 };
+// inline static const int : Constante pertence à classe e não a um objeto.
+// O valor não pode ser alterado durante a execução
+// inline - permite definir o valor dentro do .h sem dar erro de linkagem quando o
+//ficheiro é incluído em vários .cpp.
 
 #endif // SETTINGS_H

@@ -5,6 +5,7 @@
 #include <iostream>
 
 CmdCarrega::CmdCarrega() : Comando("carrega", "carrega <nome-do-ficheiro>") {}
+// Diferença do CmdFabrica é que este não faz new Fabrica
 
 std::string CmdCarrega::getAjuda() const {
    return "Sintaxe: carrega <nome-do-ficheiro>\n"
@@ -37,3 +38,5 @@ void CmdCarrega::executa(Simulador& sim, const std::vector<std::string>& args) {
    sim.defineFabrica(f);
    sim.mostraEcra();
 }
+
+// Carrega é uma função estática e não e não um construtor.

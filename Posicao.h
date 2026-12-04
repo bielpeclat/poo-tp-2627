@@ -3,32 +3,29 @@
 
 #include <string>
 
+class Terreno;   // so guardamos ponteiros
 class Maquina;
-enum class TipoTerreno {SOLO, CRATERA, FERRO, SILICIO, GELO};
 
+// Uma celula da grelha: o terreno e a maquina que la estiver.
+// A Posicao so aponta para eles; quem os cria e apaga e a Fabrica.
 class Posicao {
-private:
-   TipoTerreno terreno;
-   int quantidade;
-   Maquina* maquina;
+   Terreno* terreno;   // nunca nullptr nas posicoes usadas da fabrica
+   Maquina* maquina;   // nullptr se nao houver maquina
+
 public:
-   Posicao(); // esta vazia porque o construtor poem solo/ n = 0
+   Posicao();
 
-   TipoTerreno getTerreno() const {return terreno; }
-   int getQuantidade() const { return quantidade; }
+   // terreno
+   Terreno* getTerreno() const { return terreno; }
+   void defineTerreno(Terreno* t) { terreno = t; }   // nao apaga o antigo: a Fabrica trata disso
+   Terreno* retiraTerreno() { Terreno* t = terreno; terreno = nullptr; return t; }
+   char getCaracter() const;            // caracter do terreno
+   std::string getDescricao() const;    // descricao do terreno
 
-   bool transformaEmDeposito(TipoTerreno t, int q);
-   void transformaEmCratera();
-   bool eDeposito() const;
-   bool removeUnidade(); // tira 1 do deposito da posicao atual
-   char getCaracter() const; // (solo/ cratera/ deposito)
-   std::string getDescricao() const; // (tipo + quantidade)
-
-   //Máquina colocada nesta posição
+   // maquina colocada nesta posicao
    Maquina* getMaquina() const { return maquina; }
    void colocaMaquina(Maquina* m) { maquina = m; }
-   Maquina* retiraMaquina() { Maquina* m = maquina; maquina = nullptr; return m; } // devolve-a para a Fabrica depois apagar
-
+   Maquina* retiraMaquina() { Maquina* m = maquina; maquina = nullptr; return m; }
 };
 
 #endif //POO_TP_2627_POSICAO_H

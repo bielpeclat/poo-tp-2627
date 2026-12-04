@@ -2,7 +2,7 @@
 #define POO_TP_2627_COMANDO_H
 
 #include <string>
-#include <vector>
+#include "Palavras.h"
 #include "Maquina.h"   // enum Direcao
 
 // Hierarquia polimórfica - Cada comando é uma classe própria, classe chama-se Comando e há um executa() virtual.
@@ -35,15 +35,15 @@ public:
     virtual bool precisaFabrica() const { return true; } // Maior parte dos comandos precisa da fábrica portanto
                                                          // esta função serve de verificação.
 
-    virtual bool valida(const std::vector<std::string>& args, std::string& erro) const = 0; // Recebe os argumentos passados na sintaxe.
+    virtual bool valida(const Palavras& args, std::string& erro) const = 0; // Recebe os argumentos passados na sintaxe.
                                                                                             // Se tem 3 argumentos, se a máquina é válida, se as coordenadas têm 2 letras
                                                                                             // e se a letra da direção é válida.
 
-    virtual void executa(Simulador& sim, const std::vector<std::string>& args) = 0; // valida devolveu true? então executa o comando. Recebe Simulador& para poder aceder à fábrica.
+    virtual void executa(Simulador& sim, const Palavras& args) = 0; // valida devolveu true? então executa o comando. Recebe Simulador& para poder aceder à fábrica.
 
 protected: // Para que apenas a própria classe Comando e as suas derivadas possam usar estas funções.
 
-    static bool verificaNumArgs(const std::vector<std::string>& args, int min, int max, std::string& erro);
+    static bool verificaNumArgs(const Palavras& args, int min, int max, std::string& erro);
     // args é o vetor com as palavras que vêm depois do nome do comando:
     // Cada comando (ex: compra, avanca, fim, etc.) aceita um número diferente de argumentos. O min e o max dizem quantos aceita.
 

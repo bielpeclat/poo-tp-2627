@@ -17,14 +17,14 @@ bool CmdAjuda::precisaFabrica() const {
    return false;
 }
 
-bool CmdAjuda::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdAjuda::valida(const Palavras& args, std::string& erro) const {
    return verificaNumArgs(args, 0, 1, erro);
 }
 
-void CmdAjuda::executa(Simulador& sim, const std::vector<std::string>& args) {
-   if (args.empty()) { // nao recebemos o segundo parametro
-      for (const Comando* c : sim.getComandos()) {
-         std::cout << c->getSintaxe() << "\n";
+void CmdAjuda::executa(Simulador& sim, const Palavras& args) {
+   if (args.vazia()) { // nao recebemos o segundo parametro
+      for (int i = 0; i < sim.getNumComandos(); i++) {
+         std::cout << sim.getComando(i)->getSintaxe() << "\n";
       }
       return;
    }

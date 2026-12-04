@@ -14,11 +14,11 @@ std::string CmdAvanca::getAjuda() const {
           "Exemplo: avanca 10\n";
 }
 
-bool CmdAvanca::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdAvanca::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 0, 1, erro))
       return false;
 
-   if (args.size() == 1) {
+   if (args.getQuantidade() == 1) {
       if (!eInteiro(args[0])) {
          erro = "o numero de instantes tem de ser um inteiro";
          return false;
@@ -32,11 +32,11 @@ bool CmdAvanca::valida(const std::vector<std::string>& args, std::string& erro) 
    return true;
 }
 
-void CmdAvanca::executa(Simulador& sim, const std::vector<std::string>& args) {
+void CmdAvanca::executa(Simulador& sim, const Palavras& args) {
    Fabrica& fabrica = sim.getFabrica();
 
    int n = 1;                          // sem parametro avanca 1 instante
-   if (args.size() == 1) {
+   if (args.getQuantidade() == 1) {
       n = std::stoi(args[0]);
    }
 

@@ -15,6 +15,7 @@ public:
     bool aceita(const Item* item) const override;
     bool recebe(Item* item, int instante) override;
     void atua(Fabrica& fabrica) override;
+    Maquina* duplica() const override;
 };
 
 #endif //POO_TP_2627_LANCADOR_H

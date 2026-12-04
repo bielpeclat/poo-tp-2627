@@ -5,21 +5,21 @@
 
 #include <iostream>
 #include <fstream>
-#include <sstream>
 
 #include "RegistoComandos.h" // "Cria" os 17 comandos que criámos.
 
 
-Simulador::Simulador() : fabrica(nullptr), terminado(false), aExecutarFicheiro(false) { // Construtor
-   comandos = criaTodosComandos();   // Um objeto de cada um dos 17 comandos.
-} // Comandos são criados no Simulador.
+Simulador::Simulador() : fabrica(nullptr), comandos(nullptr), numComandos(0), terminado(false), aExecutarFicheiro(false) {
+   comandos = criaTodosComandos(numComandos);   // Um objeto de cada um dos 17 comandos.
+}
 
-Simulador::~Simulador() { // Destrói não só a fábrica mas também os comandos. Dessa forma não há desperdício de memória.
+Simulador::~Simulador() {
    delete fabrica;
-   for (Comando* c : comandos) {
-      delete c;
-   } // Simulador é dono da fábrica, faz o seu delete. E dos comandos também.
-} // Fazer delete nullptr é seguro, não é preciso verificar se a fábrica existe.
+   for (int i = 0; i < numComandos; i++) {
+      delete comandos[i];          // cada comando
+   }
+   delete[] comandos;               // e o array de ponteiros
+}
 
 // - - - Ciclo principal do Simulador - - -
 void Simulador::corre() {
@@ -41,8 +41,8 @@ void Simulador::corre() {
 // função que processa a linha recebida pelo teclado (função corre) ou por um ficheiro (executaFicheiro)
 void Simulador::processaLinha(const std::string& linha) {
 
-   std::vector<std::string> palavras = separaPalavras(linha);
-   if (palavras.empty()) { // linha está vazia? Termina a função
+   Palavras palavras(linha);
+   if (palavras.vazia()) { // linha está vazia? Termina a função
       return;
    }
 
@@ -52,7 +52,7 @@ void Simulador::processaLinha(const std::string& linha) {
       return;
    }
 
-   std::vector<std::string> args(palavras.begin() + 1, palavras.end()); // Argumentos, palavras aseguir ao nome do comando (+1).
+   Palavras args = palavras.semPrimeira();
 
    std::string erro;
    if (!cmd->valida(args, erro)) { // validação do comando
@@ -81,7 +81,7 @@ bool Simulador::executaFicheiro(const std::string& nomeFicheiro) {
    std::string linha;
 
    while (!terminado && std::getline(f, linha)) {   // Precaução no caso de aparecer "fim"
-      if (separaPalavras(linha).empty()) {
+      if (Palavras(linha).vazia()) {
          continue; // saltar linhas vazias
       }
       std::cout << "\n> " << linha << "\n";         // mostra o comando, como se fosse escrito
@@ -91,24 +91,10 @@ bool Simulador::executaFicheiro(const std::string& nomeFicheiro) {
    return true; // sucesso
 }
 
-
-// As nossas funções de apoio que ajudam as anteriores
-std::vector<std::string> Simulador::separaPalavras(const std::string& linha) {
-
-   std::vector<std::string> palavras;
-   std::istringstream iss(linha);      // trata a string como se fosse o cin, como se viesse do teclado.
-   std::string palavra;
-
-   while (iss >> palavra) {            // ">>" salta espaços, igual ao cin
-      palavras.push_back(palavra); // palavras é um vetor, push_back adiciona o elemento ao fim do vetor.
-   }
-   return palavras;
-}
-
 Comando* Simulador::procuraComando(const std::string& nome) const {
-   for (Comando* c : comandos) { // simples ciclo for que faz a comparação do nome do comando submetido com a nossa lista
-      if (c->getNome() == nome) {
-         return c;
+   for (int i = 0; i < numComandos; i++) {
+      if (comandos[i]->getNome() == nome) {
+         return comandos[i];
       }
    }
    return nullptr; // comando não existe.

@@ -12,3 +12,7 @@ char KitHabitat::getCaracter() const {
 int KitHabitat::getValor() const {
    return Settings::valor_kit_habitat;
 }
+
+Item* KitHabitat::duplica() const {
+   return new KitHabitat(*this);
+}

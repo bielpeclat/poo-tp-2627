@@ -15,7 +15,7 @@ std::string CmdRoda::getAjuda() const {
           "Exemplo: roda ce b\n";
 }
 
-bool CmdRoda::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdRoda::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 2, 2, erro))
       return false;
 
@@ -32,7 +32,7 @@ bool CmdRoda::valida(const std::vector<std::string>& args, std::string& erro) co
    return true;
 }
 
-void CmdRoda::executa(Simulador& sim, const std::vector<std::string>& args) {
+void CmdRoda::executa(Simulador& sim, const Palavras& args) {
    Fabrica& fabrica = sim.getFabrica();
 
    if (!posicaoNaFabrica(fabrica, args[0])) {

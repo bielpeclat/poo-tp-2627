@@ -12,3 +12,7 @@ char PlacaFerro::getCaracter() const {
 int PlacaFerro::getValor() const {
    return Settings::valor_placa_ferro;
 }
+
+Item* PlacaFerro::duplica() const {
+   return new PlacaFerro(*this);
+}

@@ -15,7 +15,7 @@ std::string CmdCompra::getAjuda() const {
           "Exemplo: compra t ce d\n";
 }
 
-bool CmdCompra::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdCompra::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 3, 3, erro))
       return false;
 
@@ -37,7 +37,7 @@ bool CmdCompra::valida(const std::vector<std::string>& args, std::string& erro) 
    return true;
 }
 
-void CmdCompra::executa(Simulador& sim, const std::vector<std::string>& args) {
+void CmdCompra::executa(Simulador& sim, const Palavras& args) {
    Fabrica& fabrica = sim.getFabrica();
 
    if (!posicaoNaFabrica(fabrica, args[1])) {   // so agora sabemos o tamanho real da fabrica

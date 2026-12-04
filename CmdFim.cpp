@@ -19,11 +19,11 @@ bool CmdFim::precisaFabrica() const {
    return false;
 }
 
-bool CmdFim::valida(const std::vector<std::string> &args, std::string &erro) const {
+bool CmdFim::valida(const Palavras &args, std::string &erro) const {
    return verificaNumArgs(args, 0, 0, erro);
 }
 
-void CmdFim::executa(Simulador &sim, const std::vector<std::string> &) {
+void CmdFim::executa(Simulador &sim, const Palavras &) {
    sim.termina();
 }
 

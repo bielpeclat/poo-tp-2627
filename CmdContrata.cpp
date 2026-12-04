@@ -12,13 +12,13 @@ std::string CmdContrata::getAjuda() const {
           "Exemplo: contrata joaquim\n";
 }
 
-bool CmdContrata::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdContrata::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 1, 1, erro))
       return false;
 
    return true;
 }
 
-void CmdContrata::executa(Simulador&, const std::vector<std::string>&) {
+void CmdContrata::executa(Simulador&, const Palavras&) {
    std::cout << "contrata: disponivel na entrega final\n";
 }

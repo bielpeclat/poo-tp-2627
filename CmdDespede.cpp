@@ -12,7 +12,7 @@ std::string CmdDespede::getAjuda() const {
           "Exemplo: despede 2\n";
 }
 
-bool CmdDespede::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdDespede::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 1, 1, erro))
       return false;
 
@@ -24,6 +24,6 @@ bool CmdDespede::valida(const std::vector<std::string>& args, std::string& erro)
    return true;
 }
 
-void CmdDespede::executa(Simulador&, const std::vector<std::string>&) {
+void CmdDespede::executa(Simulador&, const Palavras&) {
    std::cout << "despede: disponivel na entrega final\n";
 }

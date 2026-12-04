@@ -12,9 +12,9 @@ public:
     Transportador(const Coordenada& pos, Direcao dir);
     ~Transportador() override;
 
-    // proibido fazer cópias
-    Transportador(const Transportador&) = delete;
-    Transportador& operator=(const Transportador&) = delete;
+    // e dono de um Item*: copia profunda (cada copia fica com o seu proprio item)
+    Transportador(const Transportador& outro);
+    Transportador& operator=(const Transportador& outro);
 
     int getCusto() const override;
     char getCaracter() const override;
@@ -24,6 +24,7 @@ public:
     bool aceita(const Item* item) const override;
     bool recebe(Item* item, int instante) override;
     void atua(Fabrica& fabrica) override;
+    Maquina* duplica() const override;
 };
 
 #endif //POO_TP_2627_TRANSPORTADOR_H

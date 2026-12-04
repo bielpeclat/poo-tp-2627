@@ -12,3 +12,7 @@ char Agua::getCaracter() const {
 int Agua::getValor() const {
    return Settings::valor_agua;
 }
+
+Item* Agua::duplica() const {
+   return new Agua(*this);
+}

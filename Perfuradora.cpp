@@ -20,3 +20,7 @@ bool Perfuradora::recebe(Item*, int) { return false; }
 void Perfuradora::atua(Fabrica&) {
     // De N em N instantes extrair 1 unidade do deposito e tentar entrega-la - Entrega final.
 }
+
+Maquina* Perfuradora::duplica() const {
+    return new Perfuradora(*this);
+}

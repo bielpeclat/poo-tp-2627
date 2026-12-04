@@ -2,7 +2,6 @@
 #define POO_TP_2627_SIMULADOR_H
 
 #include <string>
-#include <vector>
 
 class Fabrica; // Apenas usado para as funções saberem da existência destas classes.
 class Comando; // Declaração antecipada - .h só usa ponteiros e referências, portanto basta saber que as classes existem.
@@ -10,12 +9,10 @@ class Comando; // Declaração antecipada - .h só usa ponteiros e referências,
 
 class Simulador {
     Fabrica* fabrica;                 // nullptr até a fábrica ser criada. Ponteiro porque a fábrica ainda não existe quando o Simulador é criado, e o tamanho só se conhece depois
-    std::vector<Comando*> comandos;   // vector que contem 1 objeto para cada comando. Ponteiros porque não se pode guardar uma classe abstrata por valor num vetor.
+    Comando** comandos;               // array dinamico com 1 objeto de cada comando
+    int numComandos;
     bool terminado;                   // passa a true com o fim da simulação - condição de paragem do ciclo principal.
     bool aExecutarFicheiro;           // True enquanto está a correr um executa - impede um executa dentro de outro.
-
-    static std::vector<std::string> separaPalavras(const std::string& linha); // usa istringstream que trata a string como o cin
-    // >> salta espaços seguidos.
 
 public:
     Simulador();
@@ -56,7 +53,8 @@ public:
 
     Comando* procuraComando(const std::string& nome) const; // Encontra um comando apartir do seu nome. - getNome()
                                                             // Percorre o vetor e devolve o comando cujo nome coincide, ou nullptr se não houver nenhum.
-    const std::vector<Comando*>& getComandos() const { return comandos; } // É usada pelo ajuda sem parâmetro, que tem de mostrar a sintaxe de todos os comandos.
+    int getNumComandos() const { return numComandos; }          // usados pelo ajuda sem parametro
+    Comando* getComando(int i) const { return comandos[i]; }    // so com 0 <= i < getNumComandos()
 };
 
 #endif //POO_TP_2627_SIMULADOR_H

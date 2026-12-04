@@ -14,13 +14,13 @@ std::string CmdEstado::getAjuda() const {
           "Exemplo: estado\n";
 }
 
-bool CmdEstado::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdEstado::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 0, 0, erro))
       return false;
 
    return true;
 }
 
-void CmdEstado::executa(Simulador& sim, const std::vector<std::string>&) {
+void CmdEstado::executa(Simulador& sim, const Palavras&) {
    std::cout << sim.getFabrica().estado();
 }

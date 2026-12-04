@@ -12,6 +12,13 @@
 #include "Oficina.h"
 #include "Lancador.h"
 #include "Silo.h"
+#include "Item.h"
+#include "Terreno.h"
+#include "Solo.h"
+#include "Cratera.h"
+#include "DepositoFerro.h"
+#include "DepositoSilicio.h"
+#include "DepositoGelo.h"
 
 Fabrica::Fabrica(int l, int c, bool aleatoria) { // bool aleatoria necessária para caso a fabrica seja criada apartir de um mapa
 
@@ -20,6 +27,13 @@ Fabrica::Fabrica(int l, int c, bool aleatoria) { // bool aleatoria necessária p
     tam_Colunas_f = (c < 1) ? 1 : ((c > Settings::fabrica_max_colunas) ? Settings::fabrica_max_colunas : c);
     creditos = Settings::fabrica_creditos_iniciais;
     instante = 0;
+
+    // todas as posicoes usadas comecam com solo
+    for (int lin = 0; lin < tam_Linhas_f; lin++) {
+        for (int col = 0; col < tam_Colunas_f; col++) {
+            grelha[lin][col].defineTerreno(new Solo());
+        }
+    }
 
     if (aleatoria) geraElementosAleatorios();
 }
@@ -30,6 +44,7 @@ Fabrica::~Fabrica() {
     for (int l = 0; l < tam_Linhas_f; l++) {
         for (int c = 0; c < tam_Colunas_f; c++) {
             delete grelha[l][c].retiraMaquina();
+            delete grelha[l][c].retiraTerreno();   // a Fabrica tambem e dona dos terrenos
         }
     }
 }
@@ -70,25 +85,24 @@ void Fabrica::preparaEcra(Ecra &ecra, int lInicial, int cInicial) const {
 }
 
 void Fabrica::geraElementosAleatorios() {
-
-    colocaAleatorio(TipoTerreno::CRATERA, Settings::fabrica_num_crateras);
-    colocaAleatorio(TipoTerreno::FERRO, Settings::fabrica_num_depositos_ferro);
-    colocaAleatorio(TipoTerreno::SILICIO, Settings::fabrica_num_depositos_silicio);
-    colocaAleatorio(TipoTerreno::GELO, Settings::fabrica_num_depositos_gelo);
+    colocaAleatorio('#', Settings::fabrica_num_crateras);
+    colocaAleatorio('%', Settings::fabrica_num_depositos_ferro);
+    colocaAleatorio('$', Settings::fabrica_num_depositos_silicio);
+    colocaAleatorio('~', Settings::fabrica_num_depositos_gelo);
 }
 
-void Fabrica::colocaAleatorio(TipoTerreno tipo, int quantos) {
+void Fabrica::colocaAleatorio(char simbolo, int quantos) {
 
-    int livres = 0; // contar quantos espaços livres temos
+    int livres = 0; // contar quantos espacos livres temos
 
     for (int l = 0; l < tam_Linhas_f; l++) {
         for (int c = 0; c < tam_Colunas_f; c++) {
-            if (grelha[l][c].getTerreno() == TipoTerreno::SOLO) {
+            if (grelha[l][c].getTerreno()->eSolo()) {
                 livres++;
             }
         }
     }
-    if (quantos > livres) { // salvaguardar que existe sempre espaço para colocar tudo
+    if (quantos > livres) { // salvaguardar que existe sempre espaco para colocar tudo
         quantos = livres;
     }
 
@@ -99,13 +113,9 @@ void Fabrica::colocaAleatorio(TipoTerreno tipo, int quantos) {
         do {
             l = rand() % tam_Linhas_f;
             c = rand() % tam_Colunas_f;
-        } while (grelha[l][c].getTerreno() != TipoTerreno::SOLO);
+        } while (!grelha[l][c].getTerreno()->eSolo());
 
-        if (tipo == TipoTerreno::CRATERA) {
-            grelha[l][c].transformaEmCratera();
-        } else {
-            grelha[l][c].transformaEmDeposito(tipo, quantidadeAleatoria());
-        }
+        substituiTerreno(l, c, criaTerreno(simbolo));
     }
 }
 
@@ -166,17 +176,17 @@ void Fabrica::desenhaPainel(Ecra &ecra, int lInicial, int cInicial, int altura) 
     ecra.escreve(contaMaquinas());
 
     ecra.escreve(l + 3, c, "Engenheiros: ");
-    ecra.escreve(0); // ainda nao temos engenheiros para o checkpoint1
+    ecra.escreve(equipa.getQuantidade());
 
     ecra.escreve(l + 5, c, "No ultimo instante: ");
     // Eventos do último instante
     int linhaFim = lInicial + altura - 1; // linha da moldura de baixo
     int cabem = linhaFim - (l + 6); // linhas livres para eventos
     int larguraTexto = largura - 4;
-    int n = static_cast<int>(eventos.size());
+    int n = resumo.getQuantidade();
 
     for (int i = 0; i < n && i < cabem; i++) {
-        std::string texto = eventos[i];
+        std::string texto = resumo.get(i);
         if (i == cabem - 1 && n > cabem) {
             texto = "... mais " + std::to_string(n - cabem + 1);   // nao cabem todos
         }
@@ -221,21 +231,8 @@ Fabrica* Fabrica::carrega(const std::string& nomeFicheiro) {
 
     for (int l = 0; l < nl; l++) {
         for (int c = 0; c < nc; c++) {
-            switch (linhas[l][c]) {
-                case '#':
-                    fab->grelha[l][c].transformaEmCratera();
-                    break;
-                case '%':
-                    fab->grelha[l][c].transformaEmDeposito(TipoTerreno::FERRO, fab->quantidadeAleatoria());
-                    break;
-                case '$':
-                    fab->grelha[l][c].transformaEmDeposito(TipoTerreno::SILICIO, fab->quantidadeAleatoria());
-                    break;
-                case '~':
-                    fab->grelha[l][c].transformaEmDeposito(TipoTerreno::GELO, fab->quantidadeAleatoria());
-                    break;
-                default: // '.' fica solo
-                    break;
+            if (linhas[l][c] != '.') {             // '.' ja e solo
+                fab->substituiTerreno(l, c, criaTerreno(linhas[l][c]));
             }
         }
     }
@@ -243,9 +240,27 @@ Fabrica* Fabrica::carrega(const std::string& nomeFicheiro) {
     return fab;
 }
 
-int Fabrica::quantidadeAleatoria() const {
+int Fabrica::quantidadeAleatoria() {
     int amplitude = Settings::deposito_quantidade_max - Settings::deposito_quantidade_min + 1;
     return Settings::deposito_quantidade_min + (rand() % amplitude);
+}
+
+// cria o terreno de um simbolo do mapa; nullptr se o simbolo nao existir.
+// E o unico sitio que converte um simbolo num objeto (como o criaMaquina).
+Terreno* Fabrica::criaTerreno(char simbolo) {
+    switch (simbolo) {
+        case '.': return new Solo();
+        case '#': return new Cratera();
+        case '%': return new DepositoFerro(quantidadeAleatoria());
+        case '$': return new DepositoSilicio(quantidadeAleatoria());
+        case '~': return new DepositoGelo(quantidadeAleatoria());
+        default:  return nullptr;
+    }
+}
+
+void Fabrica::substituiTerreno(int l, int c, Terreno* novo) {
+    delete grelha[l][c].retiraTerreno();   // a Fabrica e dona: apaga o antigo
+    grelha[l][c].defineTerreno(novo);
 }
 
 int Fabrica::getAlturaEcra() const {
@@ -294,7 +309,7 @@ bool Fabrica::compraMaquina(char tipo, const Coordenada& pos, Direcao dir, std::
         erro = "Posicao fora da fabrica.";
         return false;
     }
-    if (grelha[l][c].getTerreno() == TipoTerreno::CRATERA) {
+    if (!grelha[l][c].getTerreno()->permiteMaquina()) {
         erro = "Nao se pode colocar uma maquina numa cratera.";
         return false;
     }
@@ -330,6 +345,7 @@ bool Fabrica::vendeMaquina(const Coordenada& pos, std::string& erro) {
     }
 
     Maquina* m = grelha[l][c].retiraMaquina();
+    equipa.libertaDe(m);                   // os engenheiros desta maquina ficam livres
     creditos += m->getValorVenda();        // recebe 50% do custo
     delete m;                              // os itens que tinha dentro perdem-se (destrutor da maquina)
     return true;
@@ -366,15 +382,12 @@ Maquina* Fabrica::getMaquinaVizinha(const Coordenada& pos, Direcao dir) const {
 }
 
 void Fabrica::registaEvento(const std::string& texto) {
-    eventos.push_back(texto);
+    resumo.adiciona(texto);
 }
 
-// Um instante: o tempo avanca e cada maquina atua uma vez.
-// A regra "um item anda no maximo 1 posicao por instante" e garantida pelas maquinas:
-// cada uma guarda o instante em que recebeu o item e so o entrega num instante posterior.
 void Fabrica::avancaInstante() {
     instante++;
-    eventos.clear();                       // o resumo e so do instante atual
+    resumo.limpa();                        // o resumo e so do instante atual
 
     for (int l = 0; l < tam_Linhas_f; l++) {
         for (int c = 0; c < tam_Colunas_f; c++) {
@@ -385,8 +398,11 @@ void Fabrica::avancaInstante() {
         }
     }
 
-    if (eventos.empty()) {
-        eventos.push_back("Nada a assinalar.");
+    equipa.pagaSalarios(creditos);         // depois de as maquinas atuarem
+    equipa.verificaAbandono(creditos);
+
+    if (resumo.getQuantidade() == 0) {
+        resumo.adiciona("Nada a assinalar.");
     }
 }
 
@@ -406,7 +422,69 @@ std::string Fabrica::estado() const {
         }
     }
 
-    texto += "Engenheiros: Nenhum\n";                      // entrega final
-    texto += "Itens enviados para a Terra: Nenhum\n";      // entrega final (lancador)
+    texto += "Engenheiros: " + equipa.listagem() + "\n";
+    texto += "Itens enviados para a Terra: " + envios.listagem() + "\n";
+
     return texto;
+}
+
+// ======================= contrato da entrega final (Passo 0) =======================
+
+int Fabrica::getReducaoDuracao(const Maquina& m) const {
+    return equipa.reducao(&m);
+}
+
+// a perfuradora tira 1 unidade do terreno onde esta; se o deposito esgotar, passa a solo
+Item* Fabrica::extraiMateria(const Coordenada& pos) {
+    int l = pos.getLinha();
+    int c = pos.getColuna();
+    if (!dentro(l, c)) {
+        return nullptr;
+    }
+
+    Item* item = grelha[l][c].getTerreno()->extrai();   // nullptr se nao for deposito
+    if (grelha[l][c].getTerreno()->esgotado()) {
+        substituiTerreno(l, c, new Solo());
+        registaEvento("deposito esgotado em " + pos.toString());
+    }
+    return item;   // quem chama (a perfuradora) fica dono do item
+}
+
+// o lancador enviou um item: se nao se perdeu, soma o valor e conta o envio
+void Fabrica::registaVenda(const Item& item, bool perdido) {
+    if (perdido) {
+        registaEvento(item.getNome() + " perdido no lancamento");
+        return;
+    }
+    creditos += item.getValor();
+    envios.regista(item);
+    registaEvento("enviado " + std::string(1, item.getCaracter())
+                  + " (+" + std::to_string(item.getValor()) + " creditos)");
+}
+
+void Fabrica::gasta(int valor) {
+    creditos -= valor;
+    equipa.verificaAbandono(creditos);   // creditos <= 0: os engenheiros saem
+}
+
+// F5 (Filipe): melhorar a maquina em pos, pagando com gasta()
+bool Fabrica::melhoraMaquina(const Coordenada& /*pos*/, std::string& erro) {
+    erro = "melhoria ainda nao implementada";
+    return false;
+}
+
+// G3 (Gabriel): engenheiros
+bool Fabrica::contrata(const std::string& /*nome*/, std::string& erro) {
+    erro = "contratar ainda nao implementado";
+    return false;
+}
+
+bool Fabrica::atribui(int /*id*/, const Coordenada& /*pos*/, std::string& erro) {
+    erro = "atribuir ainda nao implementado";
+    return false;
+}
+
+bool Fabrica::despede(int /*id*/, std::string& erro) {
+    erro = "despedir ainda nao implementado";
+    return false;
 }

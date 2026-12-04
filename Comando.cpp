@@ -6,8 +6,8 @@
 Comando::Comando(const std::string& nome, const std::string& sintaxe)
    : nome(nome), sintaxe(sintaxe) {}
 
-bool Comando::verificaNumArgs(const std::vector<std::string>& args, int min, int max, std::string& erro) {
-    int n = static_cast<int>(args.size());
+bool Comando::verificaNumArgs(const Palavras& args, int min, int max, std::string& erro) {
+    int n = args.getQuantidade();
     if (n < min || n > max) {
         erro = "numero de parametros errado";
         return false;

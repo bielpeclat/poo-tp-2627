@@ -13,7 +13,29 @@ file(GLOB FICHEIROS_FONTE CONFIGURE_DEPENDS
         ${CMAKE_SOURCE_DIR}/*.cpp
         ${CMAKE_SOURCE_DIR}/*.h)
 
-add_executable(poo_tp_2627 ${FICHEIROS_FONTE})
+add_executable(poo_tp_2627 ${FICHEIROS_FONTE}
+        Palavras.cpp
+        Palavras.h
+        Terreno.h
+        Solo.cpp
+        Solo.h
+        Cratera.cpp
+        Cratera.h
+        Deposito.cpp
+        Deposito.h
+        DepositoFerro.cpp
+        DepositoFerro.h
+        DepositoSilicio.cpp
+        DepositoSilicio.h
+        DepositoGelo.cpp
+        DepositoGelo.h
+        MateriaPrima.h
+        Resumo.cpp
+        Resumo.h
+        Envios.cpp
+        Envios.h
+        Equipa.cpp
+        Equipa.h)
 
 # copia a pasta mapas para junto do executavel em cada compilacao
 add_custom_command(TARGET poo_tp_2627 POST_BUILD

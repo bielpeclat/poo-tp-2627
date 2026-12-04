@@ -12,13 +12,13 @@ std::string CmdGrava::getAjuda() const {
           "Exemplo: grava antes\n";
 }
 
-bool CmdGrava::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdGrava::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 1, 1, erro))
       return false;
 
    return true;
 }
 
-void CmdGrava::executa(Simulador&, const std::vector<std::string>&) {
+void CmdGrava::executa(Simulador&, const Palavras&) {
    std::cout << "grava: disponivel na entrega final\n";
 }

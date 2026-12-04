@@ -21,11 +21,11 @@ bool CmdExecuta::precisaFabrica() const {
    return false;
 }
 
-bool CmdExecuta::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdExecuta::valida(const Palavras& args, std::string& erro) const {
    return verificaNumArgs(args, 1, 1, erro);
 }
 
-void CmdExecuta::executa(Simulador& sim, const std::vector<std::string>& args) {
+void CmdExecuta::executa(Simulador& sim, const Palavras& args) {
    if (sim.estaAExecutarFicheiro()) {
       std::cout << "Nao e possivel usar executa dentro de um ficheiro executado\n";
       return;

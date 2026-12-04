@@ -36,6 +36,11 @@ public:
     virtual bool aceita(const Item* item) const = 0; // Cada máquina tem as suas regras, verifica se é possível.
     virtual bool recebe(Item* item, int instante) = 0; // Entrega mesmo o item se tudo tiver corrido bem.
     virtual void atua(Fabrica& fabrica) = 0; // Comportamento em cada instante
+    virtual Maquina* duplica() const = 0;    // copia profunda (com os itens), para copiar a Fabrica
+
+    // melhorias: por omissao a maquina nao e melhoravel
+    virtual int getCustoMelhoria() const { return 0; }   // 0 = nao melhoravel (ou ja no maximo)
+    virtual void melhora() {}
 };
 
 #endif //POO_TP_2627_MAQUINA_H

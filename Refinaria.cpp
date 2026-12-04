@@ -18,3 +18,7 @@ bool Refinaria::recebe(Item*, int) { return false; }
 void Refinaria::atua(Fabrica&) {
     // contar a duracao, transformar e tentar entregar o produto - entrega final
 }
+
+Maquina* Refinaria::duplica() const {
+    return new Refinaria(*this);
+}

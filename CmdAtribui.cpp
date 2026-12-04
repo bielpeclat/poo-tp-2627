@@ -12,7 +12,7 @@ std::string CmdAtribui::getAjuda() const {
           "Exemplo: atribui 2 hr\n";
 }
 
-bool CmdAtribui::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdAtribui::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 2, 2, erro))
       return false;
 
@@ -29,6 +29,6 @@ bool CmdAtribui::valida(const std::vector<std::string>& args, std::string& erro)
    return true;
 }
 
-void CmdAtribui::executa(Simulador&, const std::vector<std::string>&) {
+void CmdAtribui::executa(Simulador&, const Palavras&) {
    std::cout << "atribui: disponivel na entrega final\n";
 }

@@ -19,11 +19,11 @@ bool CmdCarrega::precisaFabrica() const {
    return false;
 }
 
-bool CmdCarrega::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdCarrega::valida(const Palavras& args, std::string& erro) const {
    return verificaNumArgs(args, 1, 1, erro);
 }
 
-void CmdCarrega::executa(Simulador& sim, const std::vector<std::string>& args) {
+void CmdCarrega::executa(Simulador& sim, const Palavras& args) {
    if (sim.temFabrica()) {
       std::cout << "A fabrica ja foi criada\n";
       return;

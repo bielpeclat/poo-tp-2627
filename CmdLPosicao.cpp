@@ -15,7 +15,7 @@ std::string CmdLPosicao::getAjuda() const {
           "Exemplo: lposicao df 2\n";
 }
 
-bool CmdLPosicao::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdLPosicao::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 1, 2, erro))
       return false;
 
@@ -24,7 +24,7 @@ bool CmdLPosicao::valida(const std::vector<std::string>& args, std::string& erro
       return false;
    }
 
-   if (args.size() == 2 && !eInteiro(args[1])) {
+   if (args.getQuantidade() == 2 && !eInteiro(args[1])) {
       erro = "o raio tem de ser um inteiro";
       return false;
    }
@@ -32,7 +32,7 @@ bool CmdLPosicao::valida(const std::vector<std::string>& args, std::string& erro
    return true;
 }
 
-void CmdLPosicao::executa(Simulador& sim, const std::vector<std::string>& args) {
+void CmdLPosicao::executa(Simulador& sim, const Palavras& args) {
    const Fabrica& fabrica = sim.getFabrica();
 
    if (!posicaoNaFabrica(fabrica, args[0])) {
@@ -41,7 +41,7 @@ void CmdLPosicao::executa(Simulador& sim, const std::vector<std::string>& args) 
    }
 
    int raio = 0;
-   if (args.size() == 2)
+   if (args.getQuantidade() == 2)
       raio = std::stoi(args[1]);
 
    // Um raio maior que a fabrica mostra o mesmo que um raio do tamanho da fabrica;

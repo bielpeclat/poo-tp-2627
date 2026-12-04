@@ -18,3 +18,7 @@ bool Oficina::recebe(Item*, int) { return false; }
 void Oficina::atua(Fabrica&) {
     // quando tiver a receita, produzir o kit e tentar entrega-lo - entrega final
 }
+
+Maquina* Oficina::duplica() const {
+    return new Oficina(*this);
+}

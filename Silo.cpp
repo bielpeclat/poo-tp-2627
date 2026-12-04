@@ -96,3 +96,9 @@ void Silo::atua(Fabrica& fabrica) {
       largaPrimeiro();                           // o item ja e da outra maquina: so se apaga o no
    }
 }
+
+// TEMPORARIO (Passo 0): devolve um silo vazio, para compilar.
+// O G1 substitui isto pela copia profunda (construtor por copia com os itens).
+Maquina* Silo::duplica() const {
+   return new Silo(getPosicao(), getDirecao());
+}

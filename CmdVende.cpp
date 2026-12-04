@@ -15,7 +15,7 @@ std::string CmdVende::getAjuda() const {
           "Exemplo: vende ce\n";
 }
 
-bool CmdVende::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdVende::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 1, 1, erro))
       return false;
 
@@ -27,7 +27,7 @@ bool CmdVende::valida(const std::vector<std::string>& args, std::string& erro) c
    return true;
 }
 
-void CmdVende::executa(Simulador& sim, const std::vector<std::string>& args) {
+void CmdVende::executa(Simulador& sim, const Palavras& args) {
    Fabrica& fabrica = sim.getFabrica();
 
    if (!posicaoNaFabrica(fabrica, args[0])) {

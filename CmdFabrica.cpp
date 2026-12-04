@@ -20,7 +20,7 @@ bool CmdFabrica::precisaFabrica() const {
    return false;
 }
 
-bool CmdFabrica::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdFabrica::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 2, 2, erro))
       return false;
 
@@ -45,7 +45,7 @@ bool CmdFabrica::valida(const std::vector<std::string>& args, std::string& erro)
    return true;
 }
 
-void CmdFabrica::executa(Simulador& sim, const std::vector<std::string>& args) {
+void CmdFabrica::executa(Simulador& sim, const Palavras& args) {
    if (sim.temFabrica()) {
       std::cout << "A fabrica ja foi criada\n";
       return;

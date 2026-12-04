@@ -8,6 +8,7 @@ public:
    std::string getNome() const override;
    char getCaracter() const override;
    int getValor() const override;
+   Item* duplica() const override;
 };
 
 #endif //POO_TP_2627_SILICIOPURO_H

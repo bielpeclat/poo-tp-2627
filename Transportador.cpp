@@ -6,6 +6,31 @@
 Transportador::Transportador(const Coordenada& pos, Direcao dir)
    : Maquina(pos, dir), item(nullptr), instanteRececao(0) {}
 
+Transportador::Transportador(const Transportador& outro)
+   : Maquina(outro), item(nullptr), instanteRececao(outro.instanteRececao) {
+   if (outro.item != nullptr) {
+      item = outro.item->duplica();      // um item novo, igual ao do outro
+   }
+}
+
+Transportador& Transportador::operator=(const Transportador& outro) {
+   if (this == &outro) {
+      return *this;                      // t = t: nao fazer nada
+   }
+   Maquina::operator=(outro);            // copia a parte da base (posicao e direcao)
+   delete item;                          // liberta o item antigo
+   item = nullptr;
+   if (outro.item != nullptr) {
+      item = outro.item->duplica();
+   }
+   instanteRececao = outro.instanteRececao;
+   return *this;
+}
+
+Maquina* Transportador::duplica() const {
+   return new Transportador(*this);
+}
+
 Transportador::~Transportador() {
    delete item;   // Máquina vendida com um item - o item perde-se.
 }

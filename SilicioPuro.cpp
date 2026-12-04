@@ -12,3 +12,7 @@ char SilicioPuro::getCaracter() const {
 int SilicioPuro::getValor() const {
    return Settings::valor_silicio_puro;
 }
+
+Item* SilicioPuro::duplica() const {
+   return new SilicioPuro(*this);
+}

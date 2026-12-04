@@ -12,13 +12,13 @@ std::string CmdRecupera::getAjuda() const {
           "Exemplo: recupera antes\n";
 }
 
-bool CmdRecupera::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdRecupera::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 1, 1, erro))
       return false;
 
    return true;
 }
 
-void CmdRecupera::executa(Simulador&, const std::vector<std::string>&) {
+void CmdRecupera::executa(Simulador&, const Palavras&) {
    std::cout << "recupera: disponivel na entrega final\n";
 }

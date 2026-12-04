@@ -5,11 +5,12 @@
 #ifndef POO_TP_2627_REGISTOCOMANDOS_H
 #define POO_TP_2627_REGISTOCOMANDOS_H
 
-#include <vector>
 #include "Comando.h"
 
-std::vector<Comando*> criaTodosComandos(); // Não é uma classe.
-// É uma função livre que não pertence a nenhuma class.
-// Cria um objeto de cada um dos 17 comandos com new, põe-nos num vector e devolve-o.
+// Funcao livre (nao pertence a nenhuma classe).
+// Cria um objeto de cada comando com new, guarda-os num array dinamico de Comando*
+// e devolve-o; em "quantidade" fica o numero de comandos criados.
+// Quem chama (o Simulador) passa a ser dono: apaga cada comando e depois o array.
+Comando** criaTodosComandos(int& quantidade);
 
 #endif //POO_TP_2627_REGISTOCOMANDOS_H

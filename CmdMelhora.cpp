@@ -12,7 +12,7 @@ std::string CmdMelhora::getAjuda() const {
           "Exemplo: melhora hi\n";
 }
 
-bool CmdMelhora::valida(const std::vector<std::string>& args, std::string& erro) const {
+bool CmdMelhora::valida(const Palavras& args, std::string& erro) const {
    if (!verificaNumArgs(args, 1, 1, erro))
       return false;
 
@@ -24,6 +24,6 @@ bool CmdMelhora::valida(const std::vector<std::string>& args, std::string& erro)
    return true;
 }
 
-void CmdMelhora::executa(Simulador&, const std::vector<std::string>&) {
+void CmdMelhora::executa(Simulador&, const Palavras&) {
    std::cout << "melhora: disponivel na entrega final\n";
 }

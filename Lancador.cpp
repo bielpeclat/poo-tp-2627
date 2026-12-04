@@ -20,3 +20,7 @@ bool Lancador::recebe(Item*, int) { return false; }
 void Lancador::atua(Fabrica&) {
     // lancar o item de N em N instantes e somar os creditos - entrega final
 }
+
+Maquina* Lancador::duplica() const {
+    return new Lancador(*this);
+}

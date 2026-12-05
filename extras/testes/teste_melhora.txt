@@ -1,0 +1,26 @@
+carrega mapas/mapa1.txt
+melhora fa
+compra t fa d
+melhora fa
+compra r fb d
+melhora fb
+compra p ac b
+melhora ac
+lposicao ac
+compra o fc d
+melhora fc
+melhora fc
+lposicao fc
+compra l fd d
+melhora fd
+lposicao fd
+compra o aa b
+compra o ab b
+compra p ae b
+melhora ae
+melhora ae
+melhora fd
+melhora fd
+melhora ae
+melhora ac
+estado

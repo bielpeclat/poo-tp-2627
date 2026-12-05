@@ -1,0 +1,18 @@
+carrega mapas/teste_perfuradora.txt
+compra p aa d
+compra t ab d
+compra t ac d
+melhora aa
+melhora aa
+melhora aa
+melhora aa
+melhora aa
+lposicao aa
+avanca 3
+lposicao aa
+avanca 1
+avanca 1
+avanca 2
+lposicao ac
+vende ac
+estado

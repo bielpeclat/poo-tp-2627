@@ -1,4 +1,7 @@
 #include "CmdMelhora.h"
+#include "Simulador.h"
+#include "Fabrica.h"
+#include "Coordenada.h"
 
 #include <iostream>
 
@@ -24,6 +27,20 @@ bool CmdMelhora::valida(const Palavras& args, std::string& erro) const {
    return true;
 }
 
-void CmdMelhora::executa(Simulador&, const Palavras&) {
-   std::cout << "melhora: disponivel na entrega final\n";
+void CmdMelhora::executa(Simulador& sim, const Palavras& args) {
+   Fabrica& fabrica = sim.getFabrica();
+
+   if (!posicaoNaFabrica(fabrica, args[0])) {
+      std::cout << "Posicao fora da fabrica: " << args[0] << "\n";
+      return;
+   }
+
+   std::string erro;
+   if (!fabrica.melhoraMaquina(Coordenada(args[0]), erro)) {
+      std::cout << "Erro: " << erro << "\n";
+      return;
+   }
+
+   sim.mostraEcra();
+   std::cout << "Maquina em " << args[0] << " melhorada.\n";
 }

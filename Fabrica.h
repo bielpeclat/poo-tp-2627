@@ -57,6 +57,7 @@ public:
     void preparaEcra(Ecra &ecra, int lInicial = 0, int cInicial = 0) const;
     int getAlturaEcra() const;
     int getLarguraEcra() const;
+    int getAlturaPainel() const;
 
    int getLinhas() const {return tam_Linhas_f;}
    int getColunas() const {return tam_Colunas_f;}

@@ -79,7 +79,7 @@ void Fabrica::preparaEcra(Ecra &ecra, int lInicial, int cInicial) const {
         }
     }
 
-    int altPainel = std::max(altFabrica, alturaMinimaPainel);
+    int altPainel = getAlturaPainel();
 
     desenhaPainel(ecra, lInicial, cInicial + largFabrica + 1, altPainel);
 }
@@ -264,7 +264,16 @@ void Fabrica::substituiTerreno(int l, int c, Terreno* novo) {
 }
 
 int Fabrica::getAlturaEcra() const {
-    return std::max(tam_Linhas_f + 3, alturaMinimaPainel);
+    return std::max(tam_Linhas_f + 3, getAlturaPainel());
+}
+
+// o painel tem 8 linhas fixas (molduras, instante, creditos, maquinas, engenheiros,
+// linha em branco e "No ultimo instante:") + 1 linha por evento;
+// nunca e mais baixo do que a fabrica nem mais alto do que o ecra
+int Fabrica::getAlturaPainel() const {
+    int altura = std::max(tam_Linhas_f + 3, alturaMinimaPainel);
+    altura = std::max(altura, 8 + resumo.getQuantidade());
+    return std::min(altura, Settings::ecra_max_linhas);
 }
 
 int Fabrica::getLarguraEcra() const {
@@ -453,7 +462,7 @@ Item* Fabrica::extraiMateria(const Coordenada& pos) {
 // o lancador enviou um item: se nao se perdeu, soma o valor e conta o envio
 void Fabrica::registaVenda(const Item& item, bool perdido) {
     if (perdido) {
-        registaEvento(item.getNome() + " perdido no lancamento");
+        registaEvento("perdido " + std::string(1, item.getCaracter()) + " no lancamento");
         return;
     }
     creditos += item.getValor();
@@ -467,10 +476,32 @@ void Fabrica::gasta(int valor) {
     equipa.verificaAbandono(creditos);   // creditos <= 0: os engenheiros saem
 }
 
-// F5 (Filipe): melhorar a maquina em pos, pagando com gasta()
-bool Fabrica::melhoraMaquina(const Coordenada& /*pos*/, std::string& erro) {
-    erro = "melhoria ainda nao implementada";
-    return false;
+// comando melhora: so usa os metodos virtuais da Maquina,
+// por isso funciona com qualquer maquina (incluindo o Silo) sem saber o seu tipo
+bool Fabrica::melhoraMaquina(const Coordenada& pos, std::string& erro) {
+    int l = pos.getLinha();
+    int c = pos.getColuna();
+
+    if (!dentro(l, c) || grelha[l][c].getMaquina() == nullptr) {
+        erro = "Nao existe nenhuma maquina em " + pos.toString();
+        return false;
+    }
+
+    Maquina* m = grelha[l][c].getMaquina();
+    int custo = m->getCustoMelhoria();
+    if (custo == 0) {
+        erro = "A maquina em " + pos.toString() + " nao e melhoravel (ou ja esta no maximo)";
+        return false;
+    }
+    if (custo > creditos) {
+        erro = "Creditos insuficientes (custa " + std::to_string(custo)
+             + ", tem " + std::to_string(creditos) + ")";
+        return false;
+    }
+
+    gasta(custo);          // desconta e verifica o abandono dos engenheiros
+    m->melhora();
+    return true;
 }
 
 // G3 (Gabriel): engenheiros

@@ -1,0 +1,29 @@
+carrega mapas/linha.txt
+compra p aa d
+compra t ab d
+compra r ac d
+compra t ad d
+compra t ae d
+compra t af d
+compra t ag d
+compra t ah b
+compra p ba d
+compra t bb d
+compra r bc d
+compra t bd d
+compra t be d
+compra t bf d
+compra t bg d
+compra o bh d
+compra t bi d
+compra l bj d
+compra p ca d
+compra t cb d
+compra r cc d
+compra t cd d
+compra t ce d
+compra t cf d
+compra t cg d
+compra t ch c
+avanca 60
+estado
